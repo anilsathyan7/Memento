@@ -1,0 +1,28 @@
+# PyTorch, model loading, and FP8 inference.
+torch==2.10.0
+torchvision==0.25.0
+torchaudio==2.10.0
+transformers==5.11.0
+qwen-vl-utils==0.0.14
+accelerate>=1.1.0
+kernels==0.12.3
+tqdm
+
+# Video processing and scene detection.
+transnetv2-pytorch==1.0.5
+torchcodec==0.10.0
+librosa
+soundfile
+
+# Speech and embedded text subtitles.
+faster-whisper==1.2.1
+ctranslate2>=4,<5
+av>=11,<19
+pysubs2>=1.8.1
+
+# Search, evaluation, and desktop interface.
+qdrant-client>=1.20.0
+pandas>=2.0
+ranx==0.3.21
+sentence-transformers>=5.7,<6
+PySide6

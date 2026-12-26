@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MomentSearch</class>
+ <widget class="QMainWindow" name="MomentSearch">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1068</width>
+    <height>689</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Memento</string>
+  </property>
+  <property name="styleSheet"><string notr="true">QPushButton, QToolButton#attachButton, QToolButton#searchModeButton, QToolButton#removeButton {
+    background-color: #f8fbfe; color: #244862; border: 1px solid #bfd3e2; border-radius: 6px; padding: 4px 10px;
+}
+QPushButton:hover, QToolButton#attachButton:hover, QToolButton#searchModeButton:hover, QToolButton#removeButton:hover {
+    background-color: #e4f0f9; border-color: #9fbed5;
+}
+QPushButton:pressed, QToolButton#attachButton:pressed, QToolButton#searchModeButton:pressed, QToolButton#removeButton:pressed {
+    background-color: #d4e5f3;
+}
+QPushButton:disabled, QToolButton:disabled {
+    color: #94a6b5; background-color: #f0f4f7; border-color: #d6e2ec;
+}
+QToolButton#removeButton { padding: 2px 6px; }
+QToolButton#attachButton { background-color: #dceaf5; border: 1px solid #bfd3e2; border-radius: 16px; padding: 0px; font-size: 20px; }
+QToolButton#attachButton:hover { background-color: #cde1f0; }
+QToolButton#attachButton:pressed { background-color: #bdd7e9; }
+QToolButton#attachButton::menu-indicator { image: none; }
+QPushButton#sendButton { background-color: #3979ab; border: 1px solid #326b99; border-radius: 16px; padding: 0px; }
+QPushButton#sendButton:hover { background-color: #326e9d; }
+QPushButton#sendButton:pressed { background-color: #285d88; }
+QPushButton#sendButton:disabled { background-color: #edf2f6; border-color: #d6e2ec; }</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout">
+    <item>
+     <widget class="QWidget" name="playerPanel">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     <layout class="QVBoxLayout" name="verticalLayout_3">
+      <property name="spacing"><number>4</number></property>
+      <item>
+       <widget class="QLabel" name="videoPlayerHeading">
+        <property name="text"><string>Video Player</string></property>
+        <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="emptyState">
+        <property name="styleSheet"><string notr="true">QWidget#emptyState { background-color: #f1f6fb; border: 1px solid #d6e2ec; border-radius: 8px; }
+QLabel#emptyStateLabel { color: #64748b; }</string></property>
+        <layout class="QVBoxLayout" name="emptyStateLayout">
+         <item>
+          <spacer name="emptyTopSpacer">
+           <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="emptyStateLabel">
+           <property name="text"><string>Create or open a collection to get started</string></property>
+           <property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="emptyBottomSpacer">
+           <property name="orientation"><enum>Qt::Orientation::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="videoContainer" native="true">
+        <property name="styleSheet"><string notr="true">QWidget#videoContainer { background-color: #f1f6fb; border: 1px solid #d6e2ec; border-radius: 8px; }</string></property>
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>300</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="videoLayout">
+         <property name="leftMargin"><number>0</number></property>
+         <property name="topMargin"><number>0</number></property>
+         <property name="rightMargin"><number>0</number></property>
+         <property name="bottomMargin"><number>0</number></property>
+        </layout>
+        <widget class="QFrame" name="volumePopup">
+         <property name="styleSheet"><string notr="true">QFrame#volumePopup { background-color: #e6eef7; border: 1px solid #cbdce9; border-radius: 6px; }
+QSlider#volumeSlider::groove:vertical { width: 4px; background-color: #c1d3e1; border-radius: 2px; }
+QSlider#volumeSlider::add-page:vertical { background-color: #568fb9; border-radius: 2px; }
+QSlider#volumeSlider::handle:vertical { background-color: #568fb9; height: 12px; margin: 0 -4px; border-radius: 6px; }</string></property>
+         <layout class="QVBoxLayout" name="volumePopupLayout">
+          <property name="leftMargin"><number>8</number></property>
+          <property name="topMargin"><number>8</number></property>
+          <property name="rightMargin"><number>8</number></property>
+          <property name="bottomMargin"><number>8</number></property>
+          <item><widget class="QSlider" name="volumeSlider"><property name="minimumSize"><size><width>20</width><height>90</height></size></property><property name="maximumSize"><size><width>20</width><height>90</height></size></property><property name="accessibleName"><string>Volume</string></property><property name="toolTip"><string>Adjust volume</string></property><property name="orientation"><enum>Qt::Orientation::Vertical</enum></property><property name="maximum"><number>100</number></property><property name="value"><number>100</number></property></widget></item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="playbackControls">
+        <property name="styleSheet"><string notr="true">QWidget#playbackControls { background-color: #e6eef7; border: 1px solid #cbdce9; border-radius: 6px; }
+QPushButton#playButton { background-color: #d4e5f3; color: #244862; border: 1px solid #b8d1e4; border-radius: 6px; padding: 4px 10px; }
+QPushButton#playButton:hover { background-color: #c3dcee; }
+QPushButton#playButton:disabled { color: #8b9eae; background-color: #e3ebf1; }
+QLabel#timeLabel { color: #334e64; background: transparent; border: none; }
+QWidget#volumeControl { background: transparent; border: none; }
+QSlider#seekSlider::groove:horizontal { height: 4px; background-color: #c1d3e1; border-radius: 2px; }
+QSlider#seekSlider::sub-page:horizontal { background-color: #568fb9; border-radius: 2px; }
+QSlider#seekSlider::handle:horizontal { background-color: #568fb9; width: 12px; margin: -4px 0; border-radius: 6px; }
+QSlider#seekSlider:disabled::handle:horizontal { background-color: #a9bac7; }</string></property>
+        <layout class="QHBoxLayout" name="playbackLayout">
+         <property name="leftMargin"><number>10</number></property>
+         <property name="topMargin"><number>6</number></property>
+         <property name="rightMargin"><number>10</number></property>
+         <property name="bottomMargin"><number>6</number></property>
+         <item>
+          <widget class="QPushButton" name="playButton">
+           <property name="minimumSize"><size><width>70</width><height>0</height></size></property>
+           <property name="maximumSize"><size><width>70</width><height>16777215</height></size></property>
+           <property name="text"><string>Play</string></property>
+           <property name="enabled"><bool>false</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSlider" name="seekSlider">
+           <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+           <property name="maximum"><number>1000000</number></property>
+           <property name="enabled"><bool>false</bool></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="timeLabel">
+           <property name="text"><string>00:00 / 00:00</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QWidget" name="volumeControl">
+           <layout class="QHBoxLayout" name="volumeLayout">
+            <property name="spacing"><number>4</number></property>
+            <property name="leftMargin"><number>0</number></property>
+            <property name="topMargin"><number>0</number></property>
+            <property name="rightMargin"><number>0</number></property>
+            <property name="bottomMargin"><number>0</number></property>
+            <item><widget class="QToolButton" name="volumeButton"><property name="toolTip"><string>Mute or unmute; use Up and Down to adjust volume</string></property><property name="accessibleName"><string>Mute or unmute</string></property><property name="autoRaise"><bool>true</bool></property></widget></item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QDockWidget" name="libraryDock">
+   <property name="windowTitle"><string>Video Library</string></property>
+   <property name="styleSheet"><string notr="true">QDockWidget::title { text-align: center; font-weight: bold; }</string></property>
+   <attribute name="dockWidgetArea"><number>1</number></attribute>
+   <widget class="QWidget" name="libraryPanel">
+    <property name="minimumSize"><size><width>170</width><height>0</height></size></property>
+    <layout class="QVBoxLayout" name="libraryLayout">
+     <item>
+      <widget class="QTreeWidget" name="videoList">
+       <property name="headerHidden"><bool>true</bool></property>
+       <property name="indentation"><number>16</number></property>
+       <property name="animated"><bool>true</bool></property>
+       <column><property name="text"><string>Collections</string></property></column>
+       <property name="styleSheet">
+        <string notr="true">QTreeWidget {
+    background-color: #edf3f8;
+    color: #243547;
+    border: 1px solid #d6e2ec;
+    border-radius: 6px;
+    padding: 4px;
+    selection-background-color: #c9e1f3;
+    selection-color: #183349;
+}</string>
+       </property>
+      </widget>
+     </item>
+     <item><widget class="QPushButton" name="newCollectionButton"><property name="text"><string>New Collection</string></property></widget></item>
+     <item><widget class="QPushButton" name="addVideosButton"><property name="text"><string>Add Videos</string></property></widget></item>
+     <item>
+      <widget class="QLabel" name="preparationErrorLabel">
+       <property name="text"><string/></property>
+       <property name="wordWrap"><bool>true</bool></property>
+       <property name="textFormat"><enum>Qt::TextFormat::PlainText</enum></property>
+      </widget>
+     </item>
+     <item><widget class="QPushButton" name="retryPreparationButton"><property name="text"><string>Retry</string></property></widget></item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="queryDock">
+   <property name="windowTitle"><string>Video Chat</string></property>
+   <property name="styleSheet"><string notr="true">QDockWidget::title { text-align: center; font-weight: bold; }</string></property>
+   <attribute name="dockWidgetArea"><number>2</number></attribute>
+   <widget class="QWidget" name="queryPanel">
+    <property name="minimumSize"><size><width>240</width><height>0</height></size></property>
+    <layout class="QVBoxLayout" name="queryLayout">
+     <item><widget class="QLabel" name="searchScopeHint"><property name="text"><string>Select a ready video in the library.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+     <item>
+      <widget class="QTextBrowser" name="conversationView">
+       <property name="openLinks"><bool>false</bool></property>
+       <property name="openExternalLinks"><bool>false</bool></property>
+       <property name="accessibleName"><string>Conversation</string></property>
+       <property name="styleSheet"><string notr="true">QTextBrowser { background-color: #f8fafc; border: 1px solid #d6e2ec; border-radius: 6px; padding: 8px; }</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="composerFrame">
+       <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Maximum"><horstretch>0</horstretch><verstretch>0</verstretch></sizepolicy></property>
+       <property name="styleSheet"><string notr="true">QFrame#composerFrame { background-color: white; border: 1px solid #c5d2df; border-radius: 8px; }
+QPlainTextEdit#questionInput { background-color: transparent; border: none; padding: 6px; }</string></property>
+       <layout class="QVBoxLayout" name="composerLayout">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>0</number></property>
+        <property name="topMargin"><number>0</number></property>
+        <property name="rightMargin"><number>0</number></property>
+        <property name="bottomMargin"><number>0</number></property>
+        <item>
+         <widget class="QWidget" name="attachmentsPanel">
+          <layout class="QVBoxLayout" name="attachmentsLayout">
+           <property name="spacing"><number>4</number></property>
+           <property name="leftMargin"><number>6</number></property>
+           <property name="topMargin"><number>6</number></property>
+           <property name="rightMargin"><number>6</number></property>
+           <property name="bottomMargin"><number>0</number></property>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="questionInput">
+          <property name="minimumSize"><size><width>0</width><height>58</height></size></property>
+          <property name="maximumSize"><size><width>16777215</width><height>100</height></size></property>
+          <property name="placeholderText"><string>Ask a question about your videos…</string></property>
+          <property name="accessibleName"><string>Your question</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="composerFooter">
+          <property name="styleSheet"><string notr="true">QFrame#composerFooter { background-color: #edf3f8; border: none; border-top: 1px solid #d6e2ec; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }</string></property>
+          <layout class="QHBoxLayout" name="sendLayout">
+           <property name="leftMargin"><number>6</number></property>
+           <property name="topMargin"><number>5</number></property>
+           <property name="rightMargin"><number>6</number></property>
+           <property name="bottomMargin"><number>6</number></property>
+           <item><widget class="QToolButton" name="attachButton"><property name="minimumSize"><size><width>32</width><height>32</height></size></property><property name="maximumSize"><size><width>32</width><height>32</height></size></property><property name="text"><string>+</string></property><property name="toolTip"><string>Add an image, video, or audio query</string></property><property name="accessibleName"><string>Add attachment</string></property><property name="popupMode"><enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum></property></widget></item>
+           <item><widget class="QLabel" name="searchStatusLabel"><property name="text"><string/></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+           <item><spacer name="sendSpacer"><property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+           <item><widget class="QToolButton" name="searchModeButton"><property name="text"><string>Mode</string></property><property name="toolTip"><string>Search mode: Fast</string></property><property name="accessibleName"><string>Search Mode</string></property><property name="popupMode"><enum>QToolButton::ToolButtonPopupMode::InstantPopup</enum></property></widget></item>
+           <item><widget class="QToolButton" name="microphoneButton"><property name="minimumSize"><size><width>32</width><height>32</height></size></property><property name="toolTip"><string>Start voice input</string></property><property name="accessibleName"><string>Start voice input</string></property><property name="autoRaise"><bool>true</bool></property></widget></item>
+           <item><widget class="QPushButton" name="sendButton"><property name="minimumSize"><size><width>32</width><height>32</height></size></property><property name="maximumSize"><size><width>32</width><height>32</height></size></property><property name="toolTip"><string>Send question</string></property><property name="accessibleName"><string>Send question</string></property><property name="text"><string/></property><property name="enabled"><bool>false</bool></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="fileMenu">
+    <property name="title"><string>&amp;File</string></property>
+    <widget class="QMenu" name="recentCollectionsMenu">
+     <property name="title"><string>Recent Collections</string></property>
+    </widget>
+    <addaction name="actionNewCollection"/>
+    <addaction name="actionOpenCollection"/>
+    <addaction name="recentCollectionsMenu"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="viewMenu">
+    <property name="title"><string>&amp;View</string></property>
+   </widget>
+   <widget class="QMenu" name="settingsMenu">
+    <property name="title"><string>&amp;Settings</string></property>
+    <addaction name="actionChunkingSettings"/>
+    <addaction name="actionSearchSettings"/>
+   </widget>
+   <addaction name="fileMenu"/>
+   <addaction name="viewMenu"/>
+   <addaction name="settingsMenu"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionNewCollection">
+   <property name="text"><string>&amp;New Collection…</string></property>
+   <property name="shortcut"><string>Ctrl+N</string></property>
+  </action>
+  <action name="actionOpenCollection">
+   <property name="text"><string>&amp;Open Collection…</string></property>
+   <property name="shortcut"><string>Ctrl+O</string></property>
+  </action>
+  <action name="actionExit">
+   <property name="text"><string>E&amp;xit</string></property>
+   <property name="shortcut"><string>Ctrl+Q</string></property>
+  </action>
+  <action name="actionSearchSettings">
+   <property name="text"><string>&amp;Search…</string></property>
+  </action>
+  <action name="actionChunkingSettings">
+   <property name="text"><string>&amp;Indexing…</string></property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,25 @@
+{
+  "qrels_sha256": "b6b17c70af4e6d0ff29fd83ffd9178af030bd01cec4f863bd85ef71881bd069a",
+  "queries_scored": 45,
+  "before": {
+    "hit_rate@1": 0.8666666666666667,
+    "hit_rate@4": 1.0,
+    "mrr@4": 0.9222222222222223,
+    "precision@4": 0.5333333333333333,
+    "recall@4": 0.8681481481481481,
+    "ndcg@4": 0.8160491070080782
+  },
+  "after": {
+    "hit_rate@1": 0.9333333333333333,
+    "hit_rate@4": 1.0,
+    "mrr@4": 0.9611111111111111,
+    "precision@4": 0.5333333333333333,
+    "recall@4": 0.8681481481481481,
+    "ndcg@4": 0.8530591262075603
+  },
+  "before_cited_positive": 44,
+  "after_cited_positive": 43,
+  "no_match_queries": 5,
+  "before_no_match_abstained": 5,
+  "after_no_match_abstained": 4
+}

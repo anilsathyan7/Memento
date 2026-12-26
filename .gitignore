@@ -1,0 +1,28 @@
+# Python and local development files.
+__pycache__/
+*.py[cod]
+.vscode/
+
+# Downloaded models and generated application data.
+/models/
+/chunks/
+/qdrant_data/
+/output/
+
+# Generated evaluation data and local preparation checkpoints.
+/eval_data/clips/
+/eval_data/index/
+/eval_data/progress/
+/eval_data/index_ready.json
+
+# Older local notes and unused assets.
+/evaluations/
+/research.txt
+/docs/memento-application.png
+/videos/SOURCES.md
+
+# Keep the shorter test videos in the repository.
+/videos/*.webm
+/videos/*.mp4
+!/videos/*_test.webm
+!/videos/*_test.mp4
