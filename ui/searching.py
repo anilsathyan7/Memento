@@ -11,19 +11,10 @@ def search_videos(query, video_ids, db_path, options=None, *, image=None, video=
     engine.embedding_cache = embedding_cache
     try:
         if options and options.get("mode") == "fast":
-            # Transcribe once, then retrieve a wider pool only when reranking.
+            # Transcribe spoken queries before searching.
             query = engine._query_text(query, audio)
-            reranking = options.get("reranking", False)
             limit = options.get("limit", 4)
-            results = engine.search(query, limit=10 if reranking else limit, video_ids=video_ids,
-                                    image=image, video=video)
-            if reranking and results:
-                from video_reranking import rerank_candidates
-
-                if embedding_cache is not None:
-                    embedding_cache.release()
-                results = rerank_candidates(query, results, image=image, video=video)
-            return results[:limit]
+            return engine.search(query, limit=limit, video_ids=video_ids, image=image, video=video)
         media = {key: value for key, value in (("image", image), ("video", video), ("audio", audio))
                  if value is not None}
         search_options = {}
@@ -34,6 +25,8 @@ def search_videos(query, video_ids, db_path, options=None, *, image=None, video=
             if "video_fps" in options:
                 search_options["video_fps"] = options["video_fps"]
             search_options["thinking"] = options.get("thinking", False)
+            search_options["reranking"] = options.get("reranking", False)
+            search_options["rerank_limit"] = options.get("rerank_limit", 10)
         return engine.answer(query, video_ids=video_ids, **search_options, **media)
     finally:
         engine.close()

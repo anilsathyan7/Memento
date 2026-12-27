@@ -164,8 +164,8 @@ These settings control where the app searches and how it selects results:
 
 - **Search scope:** Search the current video or collection (default: current collection).
 - **Maximum candidates:** Set how many results Fast mode returns and how many clips Deep mode examines, up to 4 (default: 4).
-- **Video resolution:** Limit the video input size for answer generation (default: 800 pixels).
-- **Fast reranking:** Reorder retrieved clips with a reranker (default: off).
+- **Video resolution:** Limit the video input size for answer generation (default: 640 pixels).
+- **Deep reranking:** Reorder retrieved clips before answer generation (default: off). Set how many candidates to rerank separately from the final candidate limit.
 
 **Note:** Choose the search scope and candidate limit in **Settings → Search**.
 
@@ -202,7 +202,7 @@ The model processes the search results in these steps:
 
 These settings control the answering model and its video input:
 
-- **Video resolution:** Limit the video frame size during answer generation. Default: 800 pixels.
+- **Video resolution:** Limit the video frame size during answer generation. Default: 640 pixels.
 - **Frame sampling:** Choose 1 or 2 frames per second for Deep mode, up to 128 frames per video (default: 2 FPS).
 - **Thinking mode:** Allow the model more time to consider the evidence (default: off).
 
@@ -303,7 +303,7 @@ The current pipeline completed all 50 queries without search or answer errors. R
 ## Observations
 
 - AI-generated evaluation questions and relevance judgments need manual review to ensure they accurately reflect the videos.
-- Larger video resolutions and more candidate clips can exceed GPU memory. The default maximum video resolution is 800 pixels.
+- Larger video resolutions and more candidate clips can exceed GPU memory. The default maximum video resolution is 640 pixels.
 - During experimentation, uniform chunking found the known moment in the top four results for 72.7% of 33 queries. Both TransNetV2 and PySceneDetect reached 84.8%, so we kept TransNetV2.
 - The tested WeMM Omni embedding processor rejects an image and video passed together, so all 12 image-plus-video queries returned an error. WeMM 2B completed those queries and was selected for embedding.
 - Qwen3.5-4B FP8 was selected for visual description and answer generation. In a comparison with the 2B models, it captured more detail in some answers but was slower.
@@ -315,7 +315,7 @@ Memento brings the search pipeline into a native desktop app built with **Python
 
 ### Search Modes
 
-**Fast mode** returns matching clips with their start times and scores, up to the configured candidate limit. Optional reranking can reorder the results. Select a result to open its video at the clip's start.
+**Fast mode** returns matching clips with their start times and scores, up to the configured candidate limit. Select a result to open its video at the clip's start.
 
 ![Memento Fast mode showing matching video clips](docs/memento-fast-mode.png)
 

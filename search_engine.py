@@ -383,7 +383,7 @@ class WeMMSearch:
     def answer(self, query: str = None, limit: int = 4, video_id: str = None, *,
                image: str = None, video: str = None, audio: str = None,
                video_ids: list[str] = None, max_video_resolution: int = None, thinking: bool = False,
-               video_fps: float = 2.0) -> dict:
+               video_fps: float = 2.0, reranking: bool = False, rerank_limit: int = 10) -> dict:
         """Search for clips and answer from their visual and text evidence.
 
         Args:
@@ -397,13 +397,16 @@ class WeMMSearch:
             max_video_resolution: Optional maximum video side length in pixels.
             thinking: Whether to enable the answer model's thinking mode.
             video_fps: Frame sampling rate for video input to the answer model.
+            reranking: Whether to rerank the search results before answering.
+            rerank_limit: Number of search candidates to consider for reranking.
 
         Returns:
             An answer and numbered sources with timestamps.
         """
         if audio is not None:
             query = self._query_text(query, audio)
-        results = self.search(query, limit=limit, video_id=video_id, image=image, video=video,
+        results = self.search(query, limit=max(limit, rerank_limit) if reranking else limit,
+                              video_id=video_id, image=image, video=video,
                               video_ids=video_ids)
         if not results:
             return {"status": "insufficient_evidence", "answer": "No relevant video clips were found.",
@@ -411,6 +414,10 @@ class WeMMSearch:
         cache = getattr(self, "embedding_cache", None)
         if cache is not None:
             cache.release()
+        if reranking:
+            from video_reranking import rerank_candidates
+
+            results = rerank_candidates(query, results, image=image, video=video)[:limit]
         answerer = QwenVideoAnswerer(max_video_resolution=max_video_resolution, thinking=thinking, video_fps=video_fps)
         try:
             return answerer.answer(results, query, image=image, video=video)

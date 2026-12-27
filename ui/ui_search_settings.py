@@ -90,17 +90,30 @@ class Ui_SearchSettings(object):
 
         self.formLayout.setWidget(4, QFormLayout.ItemRole.FieldRole, self.rerankingCheckBox)
 
+        self.rerankLimitLabel = QLabel(SearchSettings)
+        self.rerankLimitLabel.setObjectName(u"rerankLimitLabel")
+
+        self.formLayout.setWidget(5, QFormLayout.ItemRole.LabelRole, self.rerankLimitLabel)
+
+        self.rerankLimitSpinBox = QSpinBox(SearchSettings)
+        self.rerankLimitSpinBox.setObjectName(u"rerankLimitSpinBox")
+        self.rerankLimitSpinBox.setMinimum(1)
+        self.rerankLimitSpinBox.setMaximum(50)
+        self.rerankLimitSpinBox.setValue(10)
+
+        self.formLayout.setWidget(5, QFormLayout.ItemRole.FieldRole, self.rerankLimitSpinBox)
+
         self.videoFpsLabel = QLabel(SearchSettings)
         self.videoFpsLabel.setObjectName(u"videoFpsLabel")
 
-        self.formLayout.setWidget(5, QFormLayout.ItemRole.LabelRole, self.videoFpsLabel)
+        self.formLayout.setWidget(6, QFormLayout.ItemRole.LabelRole, self.videoFpsLabel)
 
         self.videoFpsComboBox = QComboBox(SearchSettings)
         self.videoFpsComboBox.addItem("")
         self.videoFpsComboBox.addItem("")
         self.videoFpsComboBox.setObjectName(u"videoFpsComboBox")
 
-        self.formLayout.setWidget(5, QFormLayout.ItemRole.FieldRole, self.videoFpsComboBox)
+        self.formLayout.setWidget(6, QFormLayout.ItemRole.FieldRole, self.videoFpsComboBox)
 
 
         self.verticalLayout.addLayout(self.formLayout)
@@ -143,15 +156,16 @@ class Ui_SearchSettings(object):
 
         self.thinkingLabel.setText(QCoreApplication.translate("SearchSettings", u"Thinking Mode", None))
         self.thinkingCheckBox.setText(QCoreApplication.translate("SearchSettings", u"Enable", None))
-        self.rerankingLabel.setText(QCoreApplication.translate("SearchSettings", u"Fast Reranking", None))
+        self.rerankingLabel.setText(QCoreApplication.translate("SearchSettings", u"Deep Reranking", None))
         self.rerankingCheckBox.setText(QCoreApplication.translate("SearchSettings", u"Enable", None))
+        self.rerankLimitLabel.setText(QCoreApplication.translate("SearchSettings", u"Rerank Candidates", None))
         self.videoFpsLabel.setText(QCoreApplication.translate("SearchSettings", u"Video Frame Rate", None))
         self.videoFpsComboBox.setItemText(0, QCoreApplication.translate("SearchSettings", u"1 FPS", None))
         self.videoFpsComboBox.setItemText(1, QCoreApplication.translate("SearchSettings", u"2 FPS", None))
 
         self.modelNoteLabel.setText(QCoreApplication.translate("SearchSettings", u"\u2022 Scope: Search the current video or entire collection.\n"
-"\u2022 Candidates: Limit the total number of results.\n"
-"\u2022 Reranking and thinking may improve results but may take longer.\n"
+"\u2022 Candidates: Limit results; rerank candidates set the search pool.\n"
+"\u2022 Deep reranking and thinking may improve results but take longer.\n"
 "\u2022 Fewer clips, lower FPS or resolution can reduce response time and memory usage.", None))
     # retranslateUi
 

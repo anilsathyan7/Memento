@@ -1,4 +1,4 @@
-"""Rerank retrieved video clips for Fast mode."""
+"""Rerank retrieved video clips before answer generation."""
 
 import gc
 

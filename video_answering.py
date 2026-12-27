@@ -13,9 +13,25 @@ import time
 from config import HF_HUB_OFFLINE, QWEN_VISION_MODEL, VIDEO_CANDIDATE_PROMPT, VIDEO_FINAL_PROMPT
 
 import torch
-from transformers import AutoConfig, AutoModelForImageTextToText, AutoProcessor
+from transformers import AutoConfig, AutoModelForImageTextToText, AutoProcessor, LogitsProcessor, LogitsProcessorList
 
 logger = logging.getLogger(__name__)
+
+
+class PresencePenalty(LogitsProcessor):
+    """Penalize tokens already generated without penalizing the prompt."""
+
+    def __init__(self, prompt_length: int, penalty: float):
+        self.prompt_length = prompt_length
+        self.penalty = penalty
+
+    def __call__(self, input_ids, scores):
+        generated = input_ids[:, self.prompt_length:]
+        if generated.shape[1]:
+            present = torch.zeros_like(scores, dtype=torch.bool)
+            present.scatter_(1, generated, True)
+            scores = scores - present.to(scores.dtype) * self.penalty
+        return scores
 
 
 def _video_metadata(path):
@@ -422,9 +438,14 @@ class QwenVideoAnswerer(BaseVideoAnswerer):
             }},
         ).to("cuda:0")
 
-        # Generate deterministically without storing gradients.
+        # Use Qwen's recommended sampling for general tasks in each mode.
+        thinking = getattr(self, "thinking", False)
+        sampling = {"temperature": 1.0 if thinking else 0.7,
+                    "top_p": 0.95 if thinking else 0.8, "top_k": 20}
+        processors = LogitsProcessorList([PresencePenalty(inputs["input_ids"].shape[1], 1.5)])
         with torch.inference_mode():
-            output = self.model.generate(**inputs, max_new_tokens=4096, do_sample=False)
+            output = self.model.generate(**inputs, max_new_tokens=8192, do_sample=True,
+                                         logits_processor=processors, **sampling)
         generated = output[0, inputs["input_ids"].shape[1]:]
         if getattr(self, "thinking", False):
             # Discard thinking tokens and expose only the final response.
